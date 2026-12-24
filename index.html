@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>탈원숭이 프로젝트 제작기</title>
+<meta name="description" content="이미지 5장이 동아리 홈페이지와 포스터가 되기까지">
+<meta property="og:type" content="website">
+<meta property="og:title" content="탈원숭이 프로젝트 제작기">
+<meta property="og:description" content="이미지 5장이 동아리 홈페이지와 포스터가 되기까지">
+<meta property="og:url" content="https://hanrio.github.io/tal-monkey/">
+<meta property="og:image" content="https://hanrio.github.io/tal-monkey/img/hero.jpg">
+<meta name="theme-color" content="#0b1a66">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#184ba3;--deep:#0b1a66;--bone:#f6f3ea;--chrome:#cdc8b9;--go:#ffe45c;--alarm:#d8341f;--px:Silkscreen,Galmuri11,monospace;--kpx:Galmuri11,'Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{color:var(--deep);background:var(--ink);font:500 17px/1.65 'Pretendard Variable',Pretendard,'Apple SD Gothic Neo',sans-serif;word-break:keep-all;text-wrap:pretty;overflow-x:clip}
+/* 아래로 갈수록 하늘이 선명해진다: 원래 사이트의 규칙을 그대로 쓴다 */
+.sky i{position:fixed;inset:0;z-index:-1;height:100lvh;background:50% 0/cover;image-rendering:pixelated;opacity:0;transition:opacity .6s steps(5)}
+.sky i:nth-child(1){background-image:url(img/sky-tall-1.png);opacity:1}
+.sky i:nth-child(2){background-image:url(img/sky-tall-2.png)}
+.sky i:nth-child(3){background-image:url(img/sky-tall.webp);image-rendering:auto}
+[data-s="2"] .sky i:nth-child(2),[data-s="3"] .sky i:nth-child(3){opacity:1}
+main{max-width:480px;margin:auto;padding:0 18px 72px}
+img{display:block;width:100%;height:auto}
+h1,h2,h3{font-family:var(--kpx);font-weight:700;line-height:1.4}
+h1{color:#fff;font-size:clamp(42px,13vw,60px);line-height:1.2;text-shadow:3px 3px 0 var(--deep)}
+h2{display:inline-block;margin:0 0 20px;padding:12px 18px;background:var(--ink);color:#fff;border:2px solid var(--deep);font-size:24px}
+h3{font-size:20px}
+.part{padding-top:88px}
+.win{position:relative;background:var(--bone);border:2px solid var(--deep);box-shadow:5px 5px 0 var(--deep);margin-bottom:24px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:6px 12px;background:var(--ink);color:#fff;font:400 16px/1.3 var(--px)}
+.bar span{font:400 12px/1.4 var(--kpx);text-align:right}
+.in{padding:16px 18px}
+.in p+p{margin-top:10px}
+.cap{padding:8px 18px;border-block:2px solid var(--deep);background:var(--chrome);font:700 12px/1.5 var(--kpx)}
+.cap:first-child{border-top:0}
+.src{font-size:14px;line-height:1.5;color:#4c5276}
+.src a{color:var(--ink)}
+/* 프롤로그 */
+.top{min-height:100svh;padding:40px 0 48px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.top .win{margin:0}
+.top p.sub{color:#fff;font-size:19px;font-weight:600}
+dl{display:grid;grid-template-columns:56px 1fr;gap:10px 14px;align-items:baseline}
+dt{font:400 12px/1.5 var(--kpx)}dd{font:700 18px/1.45 var(--kpx)}
+.chat{display:grid;gap:10px}
+.chat p{justify-self:start;max-width:84%;padding:9px 13px;border:2px solid var(--deep);background:#fff;margin:0!important}
+.chat .me{justify-self:end;background:var(--ink);color:#fff}
+.chat .out{justify-self:center;max-width:none;border:0;background:none;font:400 12px/1.5 var(--kpx)}
+/* 실제로 한 말 */
+blockquote{position:relative;margin:56px 0 20px 28px;padding:14px 18px;background:var(--deep);color:#fff;font:700 18px/1.55 var(--kpx)}
+blockquote::after{content:"";position:absolute;right:0;bottom:-12px;border:6px solid;border-color:var(--deep) var(--deep) transparent transparent}
+blockquote small{display:block;margin-bottom:4px;font:400 12px/1.5 var(--kpx);color:#c9d6ff}
+.ba li{list-style:none;padding:12px 18px;border-top:2px solid var(--chrome)}
+.ba li:first-child{border:0}
+.ba s{display:block;font-size:15px;line-height:1.5;color:#5a5f7d}
+.ba b{display:block;font:700 18px/1.45 var(--kpx)}
+.term{padding:20px 18px;background:var(--deep);color:#fff;font:400 20px/1.7 var(--px)}
+.term b{display:block;margin-top:10px;color:var(--go);font-weight:400}
+/* 스크래치 */
+.scratch{position:relative;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.scratch img{pointer-events:none}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:50%;top:46%;translate:-50% 0;padding:9px 14px;background:var(--deep);color:#fff;font:700 18px/1.4 var(--kpx);white-space:nowrap;pointer-events:none}
+.btn{display:block;width:100%;min-height:54px;padding:15px;background:var(--go);color:var(--deep);border:2px solid var(--deep);box-shadow:4px 4px 0 var(--deep);font:700 18px/1.3 var(--kpx);text-align:center;text-decoration:none;cursor:pointer}
+.btn.gray{background:var(--chrome);min-height:48px;padding:11px;box-shadow:none}
+.btn:active{translate:3px 3px;box-shadow:1px 1px 0 var(--deep)}
+:focus-visible{outline:3px solid var(--alarm);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.sky i{transition:none}}
+</style></head>
+<body data-s="1">
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+
+<header class="top" data-s="1">
+  <h1>탈원숭이<br>프로젝트<br>제작기</h1>
+  <div class="win"><div class="bar">SUBJECT_001.EXE<span>진화 중</span></div><img src="img/hero.jpg" width="1000" height="688" alt="왼쪽은 굵은 픽셀, 오른쪽은 선명한 사진으로 진화하는 원숭이"></div>
+  <p class="sub">이미지 5장이 동아리 홈페이지와 포스터가 되기까지</p>
+</header>
+
+<section data-s="1">
+  <h2>원숭이를 구제하러 왔다</h2>
+  <div class="win"><div class="bar">FOSSIL.TXT</div><div class="in">
+    <dl><dt>신분</dt><dd>학과 화석</dd><dt>MBTI</dt><dd>ENTP</dd><dt>임무</dt><dd>원숭이 구제</dd></dl>
+  </div></div>
+  <div class="win"><div class="bar">MONKEY_CHAT.EXE<span>구제 대상의 평소 모습</span></div><div class="in chat">
+    <p class="me">저메추</p><p>김치찌개 어떠세요?</p><p class="me">ㄱㅅ</p><p class="out">원숭이 님이 나갔습니다.</p>
+  </div></div>
+  <div class="win"><div class="in"><p>AI를 켜고 저녁 메뉴만 추천받고 나가는 학생들. 이들을 진화시키려고 동아리를 만들었어요. 그러려면 원숭이가 발걸음을 멈출 홈페이지부터 필요했죠.</p></div></div>
+</section>
+
+<section class="part" data-s="1">
+  <h2>1. 스크래치</h2>
+  <div class="win"><div class="in"><p>처음엔 마음에 드는 이미지 5장이 전부였어요. 그대로 베끼지 않고, 한 장에서 하나씩만 가져왔어요.</p></div></div>
+
+  <article class="win"><div class="bar">REF_1.JPG<span>꽃 포스터</span></div>
+    <img loading="lazy" src="img/ref-flora.jpg" width="760" height="703" alt="원색 두 가지로 찍은 꽃 사진 위에 픽셀과 필기체를 섞은 포스터들">
+    <div class="in"><h3>강한 두 가지 색과 무너진 픽셀</h3><p class="src">ELECTRIC FLORA, SKULL BERRY. <a href="https://www.behance.net/gallery/234080985/ELECTRIC-FLORA" target="_blank" rel="noopener">Behance에서 원본 보기</a></p></div>
+    <p class="cap">우리 것: 꽃 대신 원숭이를 넣은 단계 포스터</p><img loading="lazy" src="img/out-poster.jpg" width="760" height="1033" alt="파란 바탕에 주황색 원숭이가 있는 MONKEY 포스터">
+  </article>
+
+  <article class="win"><div class="bar">REF_2.PNG<span>옛날 컴퓨터</span></div>
+    <img loading="lazy" src="img/ref-desktop.jpg" width="760" height="478" alt="청록 바탕에 파일, 그림, 메모 창이 떠 있는 16색 컴퓨터 화면">
+    <div class="in"><h3>창과 메뉴바로 된 화면 틀</h3><p class="src">16색 픽셀 아트 이미지. 원작자를 찾지 못했어요.</p></div>
+    <p class="cap">우리 것: 연구소 컴퓨터의 메모장</p><img loading="lazy" src="img/out-window.jpg" width="760" height="838" alt="NOTES.TXT 창에 연구 주제와 방법이 적힌 화면">
+  </article>
+
+  <article class="win"><div class="bar">REF_3.JPG<span>참여 장치 아이디어</span></div>
+    <img loading="lazy" src="img/ref-device.jpg" width="760" height="923" alt="연구소 부팅 화면, 나의 진화 단계, 엉뚱한 시스템 팝업을 제안한 AI와의 대화">
+    <div class="in"><h3>방문자가 직접 참여하는 장치</h3><p class="src">AI와 나눈 대화에서 나온 아이디어 캡처</p></div>
+    <p class="cap">우리 것: 진화하면 뜨는 팝업과 승인 도장</p><img loading="lazy" src="img/out-popup.jpg" width="655" height="485" alt="LEVEL UP! 진화 성공. 생각하는 척을 시작했습니다."><img loading="lazy" style="border-top:2px solid var(--deep)" src="img/out-stamp.jpg" width="760" height="292" alt="작품 기록에 찍힌 빨간 APPROVED 도장">
+  </article>
+
+  <article class="win"><div class="bar">REF_4.JPG<span>첫 화면 구도</span></div>
+    <img loading="lazy" src="img/ref-rise.jpg" width="760" height="475" alt="큰 픽셀 글자 PIXEL RISE가 주황색 옛날 컴퓨터와 겹쳐 있는 웹사이트 첫 화면">
+    <div class="in"><h3>주인공과 겹치는 큰 픽셀 글자</h3><p class="src">Pixel Rise, Dribbble. 원작자 이름은 확인하지 못했어요.</p></div>
+    <p class="cap">우리 것: 컴퓨터 자리에 앉은 원숭이</p><img loading="lazy" src="img/out-hero.jpg" width="760" height="926" alt="큰 픽셀 글자 AICE CLUB 사이에 픽셀 원숭이가 겹쳐 있는 첫 화면">
+  </article>
+
+  <article class="win"><div class="bar">REF_5.JPG<span>메뉴 구성</span></div>
+    <img loading="lazy" src="img/ref-menu.jpg" width="760" height="557" alt="HOME, ABOUT, PROGRAM, ARCHIVE, MEMBERS, JOIN 메뉴와 역할을 정리한 표">
+    <div class="in"><h3>들어와서 지원하기까지의 순서</h3><p class="src">AI와 나눈 대화에서 나온 구성표 캡처</p></div>
+    <p class="cap">우리 것: MEMBERS만 뺀 메뉴바</p><img loading="lazy" src="img/out-menu.jpg" width="760" height="90" alt="ABOUT, PROGRAM, ARCHIVE, JOIN이 있는 메뉴바">
+  </article>
+
+  <div class="win"><div class="in"><h3>다섯 장을 묶은 규칙 하나</h3><p>진화는 해상도로 보여준다. 처음엔 픽셀이고, 아래로 내려갈수록 선명해져요. 지금 이 페이지의 하늘도 그래요.</p></div></div>
+
+  <div class="win"><div class="bar">FIRST_DRAFT.EXE<span>12월 22일 오전</span></div>
+    <div class="scratch" id="scratch"><img id="draft" src="img/draft.jpg" width="760" height="1393" alt="첫 초안의 첫 화면. AICE CLUB 글자와 픽셀 원숭이"><p class="hint" id="hint" hidden>옆으로 문질러 보세요</p></div>
+    <button class="btn gray" id="all" type="button" style="border-width:2px 0 0" hidden>한 번에 긁기</button>
+  </div>
+  <div class="win"><div class="in"><p>이게 첫 초안이에요. 이제 진화시킬 차례예요.</p></div></div>
+</section>
+
+<section class="part" data-s="2">
+  <h2>2. 진화</h2>
+  <div class="win"><div class="in"><p>파란 말풍선은 AI에게 실제로 한 말이에요. 코드 대신 말로 고쳐 나갔어요.</p></div></div>
+
+  <blockquote><small>내가 한 말</small>메인화면에 원숭이를 전부 긁어내면 다른 무언가로 바뀌게 해줘봐 (재밌게)</blockquote>
+  <div class="win"><p class="cap">긁는 중</p><img loading="lazy" src="img/rub.jpg" width="760" height="536" alt="위쪽 절반만 사진으로 바뀐 픽셀 원숭이"><p class="cap">다 긁으면 다음 원숭이로 진화</p><img loading="lazy" src="img/evolved.jpg" width="760" height="955" alt="헤드폰을 낀 원숭이로 바뀌고 LEVEL UP! 팝업이 뜬 화면"></div>
+
+  <blockquote><small>내가 한 말</small>지원서 페이지도 만들어주세요</blockquote>
+  <div class="win"><img loading="lazy" src="img/form.jpg" width="760" height="770" alt="이름, 나이, 성별을 적는 지원서 화면"><p class="cap">칸을 채울수록 딸깍증 속 원숭이도 선명해져요</p><img loading="lazy" src="img/card.jpg" width="760" height="585" alt="진화율 75%인 AICE 딸깍증. 예시 이름은 탈원숭"></div>
+
+  <blockquote><small>내가 한 말</small>지원하고 나면 human detected로 바뀌는 이스터에그 넣어줘</blockquote>
+  <div class="win"><div class="term">SYSTEM BOOTING...<br>HUMAN NOT DETECTED.<b>HUMAN DETECTED.</b></div><div class="in"><p>지원서를 내면 접속 화면이 나를 사람으로 알아봐요.</p></div></div>
+
+  <blockquote><small>내가 한 말</small>모바일에서 긁으면 자꾸 화면이 좌우로 흔들려 해결해줘</blockquote>
+  <div class="win"><div class="in"><p>직접 휴대폰으로 써 보고 찾은 문제예요. 긁을 때도, 아래로 내릴 때도 흔들리지 않게 고쳤어요.</p></div></div>
+
+  <h3 style="display:inline-block;margin:56px 0 16px;padding:8px 14px;background:var(--deep);color:#fff">말투는 한 글자씩</h3>
+  <div class="win"><div class="in"><p>화면에 바로 댓글을 달아 고쳤어요. 이틀 동안 남은 작업 기록이 143개예요.</p></div>
+    <ul class="ba" style="border-top:2px solid var(--deep)">
+      <li><s>대학생은 AI로 어디까지 만들 수 있나</s><b>채팅창에 저메추만 치고 나가는 AI 우끼끼 학생을 어떻게 진화시킬 것인가</b></li>
+      <li><s>다음 연구원을 찾아요</s><b>다음 깐부 부원들을 찾아요</b></li>
+      <li><s>AICE 연구원증</s><b>AICE 딸깍증</b></li>
+      <li><s>계속 쓸 나만의 프로젝트</s><b>딸깍 인간생활 스타터팩</b></li>
+    </ul></div>
+
+  <blockquote><small>내가 한 말</small>이 사진이 동아리 포스터야. 컨셉에 맞게 뭘 좀 추가해줄래? 저 사진은 유지하되</blockquote>
+  <div class="win"><p class="cap">원래 포스터</p><img loading="lazy" src="img/photo.jpg" width="760" height="608" alt="정장을 입은 원숭이 둘이 엄지를 든 포스터. COMING SOON이라고 적혀 있다"><p class="cap">연구소 컴퓨터가 원숭이를 검사하는 중</p><img loading="lazy" src="img/p1.jpg" width="1000" height="800" alt="얼굴마다 원숭이 99.9%, 선글라스 낀 원숭이 99.8% 표시가 붙은 포스터"></div>
+
+  <blockquote><small>내가 한 말</small>오키 qr도 넣어줄래?</blockquote>
+  <div class="win"><img loading="lazy" src="img/p2.jpg" width="1000" height="800" alt="오른쪽에 사람 되러 가기 QR 창이 생긴 포스터"></div>
+
+  <blockquote><small>내가 한 말</small>지금은 너무 'AI 활용능력 동아리' 문구랑 딱 달라붙어서 숨막혀보여</blockquote>
+  <div class="win"><p class="cap">숨 막히던 때</p><img loading="lazy" src="img/q1.jpg" width="760" height="455" alt="질문 창이 제목 바로 밑에 붙어 있는 포스터"><p class="cap">숨 쉴 틈이 생긴 뒤</p><img loading="lazy" src="img/q2.jpg" width="760" height="455" alt="질문 창이 제목과 아래 막대 사이 가운데에 놓인 포스터"></div>
+</section>
+
+<section class="part" data-s="3">
+  <h2>3. 완성</h2>
+  <blockquote style="margin-top:0"><small>내가 한 말</small>모바일로 주로 볼거라서 그걸 고려해봐줘</blockquote>
+  <div class="win"><img loading="lazy" src="img/final.jpg" width="1080" height="1350" alt="휴대폰용 세로 포스터. 계속 원숭이로 사시겠습니까? 예, 아니요"></div>
+  <div class="win"><ul class="ba"><li><b>사람이 한 일</b>레퍼런스 고르기, 말투와 농담, 무엇을 넣고 뺄지 결정</li><li><b>AI(Claude)가 한 일</b>시안과 코드 만들기, 포스터 편집, 화면 점검</li></ul></div>
+  <div class="win"><div class="bar">EVOLVE.EXE</div><div class="in"><h3 style="font-size:24px;margin-bottom:16px">계속 원숭이로 사시겠습니까?</h3><a class="btn" href="https://aice-lab.vercel.app">아니요, 진화하러 갈래요</a></div></div>
+  <div class="win"><div class="in src"><p>레퍼런스 이미지의 권리는 각 원작자에게 있어요. 무엇을 참고했는지 보여주려고 일부만 작게 실었어요.</p></div></div>
+</section>
+</main>
+
+<script>
+// 구간에 들어올 때마다 하늘을 한 단계 선명하게
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.dataset.s=e.target.dataset.s}),{rootMargin:'-50% 0px -50% 0px'});
+document.querySelectorAll('main>[data-s]').forEach(e=>io.observe(e));
+
+// 스크래치: 초안을 굵은 픽셀로 덮고, 문지른 자리만 지운다
+const box=document.getElementById('scratch'),img=document.getElementById('draft'),hint=document.getElementById('hint'),all=document.getElementById('all');
+const GRID=20,ROWS=Math.round(GRID*1393/760),DONE=.5;
+img.decode().then(()=>{
+  const cv=document.createElement('canvas'),small=document.createElement('canvas');
+  cv.width=img.naturalWidth;cv.height=img.naturalHeight;small.width=GRID;small.height=ROWS;
+  small.getContext('2d').drawImage(img,0,0,GRID,ROWS);
+  const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(small,0,0,cv.width,cv.height);
+  box.insertBefore(cv,hint);hint.hidden=all.hidden=false;
+  const hit=new Set(),cw=cv.width/GRID,ch=cv.height/ROWS;
+  const clear=()=>{cv.remove();hint.hidden=all.hidden=true};
+  const rub=e=>{
+    const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*GRID),y=Math.floor((e.clientY-r.top)/r.height*ROWS);
+    hint.hidden=true;
+    for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){
+      const a=x+i,b=y+j;
+      if(Math.abs(i)+Math.abs(j)>3||a<0||b<0||a>=GRID||b>=ROWS)continue;
+      hit.add(b*GRID+a);g.clearRect(Math.floor(a*cw),Math.floor(b*ch),Math.ceil(cw)+1,Math.ceil(ch)+1);
+    }
+    if(hit.size>GRID*ROWS*DONE)clear();
+  };
+  cv.addEventListener('pointermove',rub);cv.addEventListener('pointerdown',rub);all.addEventListener('click',clear);
+}).catch(()=>{});   // 그림을 못 읽으면 덮개 없이 초안을 그대로 보여준다
+</script>
+</body></html>

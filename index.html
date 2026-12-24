@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>탈원숭이 프로젝트 제작기</title>
-<meta name="description" content="이미지 5장이 동아리 홈페이지와 포스터가 되기까지">
+<title>원숭이도 따라 하는 홈페이지 만들기</title>
+<meta name="description" content="이미지 5장과 프롬프트로 홈페이지와 포스터를 만든 순서 그대로">
 <meta property="og:type" content="website">
-<meta property="og:title" content="탈원숭이 프로젝트 제작기">
-<meta property="og:description" content="이미지 5장이 동아리 홈페이지와 포스터가 되기까지">
+<meta property="og:title" content="원숭이도 따라 하는 홈페이지 만들기">
+<meta property="og:description" content="이미지 5장과 프롬프트로 홈페이지와 포스터를 만든 순서 그대로">
 <meta property="og:url" content="https://hanrio.github.io/tal-monkey/">
 <meta property="og:image" content="https://hanrio.github.io/tal-monkey/img/hero.jpg">
 <meta name="theme-color" content="#0b1a66">
@@ -49,16 +49,50 @@ dt{font:400 12px/1.5 var(--kpx)}dd{font:700 18px/1.45 var(--kpx)}
 .chat p{justify-self:start;max-width:84%;padding:9px 13px;border:2px solid var(--deep);background:#fff;margin:0!important}
 .chat .me{justify-self:end;background:var(--ink);color:#fff}
 .chat .out{justify-self:center;max-width:none;border:0;background:none;font:400 12px/1.5 var(--kpx)}
-/* 실제로 한 말 */
-blockquote{position:relative;margin:56px 0 20px 28px;padding:14px 18px;background:var(--deep);color:#fff;font:700 18px/1.55 var(--kpx)}
-blockquote::after{content:"";position:absolute;right:0;bottom:-12px;border:6px solid;border-color:var(--deep) var(--deep) transparent transparent}
-blockquote small{display:block;margin-bottom:4px;font:400 12px/1.5 var(--kpx);color:#c9d6ff}
+/* 전후 비교 */
 .ba li{list-style:none;padding:12px 18px;border-top:2px solid var(--chrome)}
 .ba li:first-child{border:0}
 .ba s{display:block;font-size:15px;line-height:1.5;color:#5a5f7d}
 .ba b{display:block;font:700 18px/1.45 var(--kpx)}
 .term{padding:20px 18px;background:var(--deep);color:#fff;font:400 20px/1.7 var(--px)}
 .term b{display:block;margin-top:10px;color:var(--go);font-weight:400}
+/* 단계 */
+.when{display:inline-block;margin-bottom:8px;padding:5px 10px;background:var(--deep);color:#fff;font:400 12px/1.5 var(--kpx)}
+h2 small{display:block;font:400 16px/1.4 var(--px)}
+.lab{display:flex;align-items:center;gap:10px;margin:28px 0 10px;width:max-content;padding:5px 12px;background:var(--bone);border:2px solid var(--deep);font:700 18px/1.4 var(--kpx)}
+.said{margin:0 0 24px;background:var(--deep);color:#fff;padding:14px 18px;border:2px solid var(--deep)}
+.said small{display:block;margin-bottom:4px;font:400 12px/1.5 var(--kpx);color:#c9d6ff}
+.said p{font-weight:600;white-space:pre-line}
+.said p+small{margin-top:14px}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;background:var(--deep)}
+.five img{height:84px;object-fit:cover}
+.pair{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;background:var(--deep)}
+.pair a{display:block}
+.pair img{height:176px;object-fit:cover;object-position:var(--x,50%) var(--y,50%)}
+.pair b{color:var(--go);font:700 18px/1 var(--kpx);text-align:center}
+.map{padding:12px 18px 16px;border-top:2px solid var(--deep)}
+.map+.pair{border-top:2px solid var(--deep)}
+.try{border-width:3px;box-shadow:5px 5px 0 var(--go)}
+.try .bar{background:var(--go);color:var(--deep);font:700 18px/1.4 var(--kpx)}
+.try pre{padding:16px 18px;white-space:pre-wrap;font:inherit;-webkit-user-select:text;user-select:text}
+.try mark{background:#fff3b0;color:inherit;font-weight:700}
+.try .row{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--deep)}
+.try button,.did{min-height:52px;padding:10px;border:0;background:var(--chrome);color:var(--deep);font:700 18px/1.3 var(--kpx);cursor:pointer;display:grid;place-items:center;text-align:center}
+.try button{background:var(--go);border-right:2px solid var(--deep)}
+.did{position:relative}.did input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.did:has(:checked){background:var(--ink);color:#fff}.did:has(:focus-visible){outline:3px solid var(--alarm);outline-offset:-3px}
+.tip{padding:14px 18px;border-top:2px solid var(--chrome)}
+.tip b{font:700 18px/1.5 var(--kpx);display:block}
+.toc a{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:baseline;min-height:46px;padding:9px 18px;border-top:2px solid var(--chrome);color:inherit;text-decoration:none;font-weight:600}
+.toc a:first-child{border:0}.toc i{font:400 16px/1 var(--px)}.toc span{font:400 12px/1.4 var(--kpx)}
+.steps section{scroll-margin-top:0}
+.dock{position:fixed;z-index:9;inset:auto 0 0;background:var(--chrome);border-top:2px solid var(--deep);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.dock div{max-width:480px;margin:auto;padding:0 18px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.dock img{width:44px;height:44px;border:2px solid var(--deep)}
+.dock p{font:700 12px/1.6 var(--kpx)}
+.dock progress{display:block;width:100%;height:14px;appearance:none;-webkit-appearance:none;border:2px solid var(--deep);background:#fff}
+.dock progress::-webkit-progress-bar{background:#fff}.dock progress::-webkit-progress-value{background:var(--ink)}.dock progress::-moz-progress-bar{background:var(--ink)}
+main{padding-bottom:110px}
 /* 스크래치 */
 .scratch{position:relative;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .scratch img{pointer-events:none}
@@ -76,109 +110,66 @@ blockquote small{display:block;margin-bottom:4px;font:400 12px/1.5 var(--kpx);co
 <main>
 
 <header class="top" data-s="1">
-  <h1>탈원숭이<br>프로젝트<br>제작기</h1>
-  <div class="win"><div class="bar">SUBJECT_001.EXE<span>진화 중</span></div><img src="img/hero.jpg" width="1000" height="688" alt="왼쪽은 굵은 픽셀, 오른쪽은 선명한 사진으로 진화하는 원숭이"></div>
-  <p class="sub">이미지 5장이 동아리 홈페이지와 포스터가 되기까지</p>
+  <h1>원숭이도<br>따라 하는<br>홈페이지<br>만들기</h1>
+  <div class="win"><div class="bar">SUBJECT_001.EXE<span>진화 중</span></div><img src="img/hero.jpg" width="1000" height="688" alt="픽셀에서 사진으로 진화하는 원숭이"></div>
+  <p class="sub">이미지 5장으로 시작해 이틀 만에 동아리 홈페이지와 포스터를 만든 순서 그대로예요. 프롬프트는 복사해서 쓰세요.</p>
 </header>
 
 <section data-s="1">
-  <h2>원숭이를 구제하러 왔다</h2>
-  <div class="win"><div class="bar">FOSSIL.TXT</div><div class="in">
-    <dl><dt>신분</dt><dd>학과 화석</dd><dt>MBTI</dt><dd>ENTP</dd><dt>임무</dt><dd>원숭이 구제</dd></dl>
-  </div></div>
-  <div class="win"><div class="bar">MONKEY_CHAT.EXE<span>구제 대상의 평소 모습</span></div><div class="in chat">
-    <p class="me">저메추</p><p>김치찌개 어떠세요?</p><p class="me">ㄱㅅ</p><p class="out">원숭이 님이 나갔습니다.</p>
-  </div></div>
-  <div class="win"><div class="in"><p>AI를 켜고 저녁 메뉴만 추천받고 나가는 학생들. 이들을 진화시키려고 동아리를 만들었어요. 그러려면 원숭이가 발걸음을 멈출 홈페이지부터 필요했죠.</p></div></div>
+  <h2>왜 만들었나</h2>
+  <div class="win"><div class="bar">FOSSIL.TXT</div><div class="in"><dl><dt>신분</dt><dd>학과 화석</dd><dt>MBTI</dt><dd>ENTP</dd><dt>임무</dt><dd>원숭이 구제</dd></dl></div></div>
+  <div class="win"><div class="bar">MONKEY_CHAT.EXE<span>구제 대상의 평소 모습</span></div><div class="in chat"><p class="me">저메추</p><p>김치찌개 어떠세요?</p><p class="me">ㄱㅅ</p><p class="out">원숭이 님이 나갔습니다.</p></div></div>
+  <div class="win"><div class="in"><p>저메추만 받고 나가기엔 AI가 아까워요. 같은 채팅창에서 이만큼 만들 수 있다는 걸 보여드릴게요.</p></div></div>
 </section>
 
 <section class="part" data-s="1">
-  <h2>1. 스크래치</h2>
-  <div class="win"><div class="in"><p>처음엔 마음에 드는 이미지 5장이 전부였어요. 그대로 베끼지 않고, 한 장에서 하나씩만 가져왔어요.</p></div></div>
-
-  <article class="win"><div class="bar">REF_1.JPG<span>꽃 포스터</span></div>
-    <img loading="lazy" src="img/ref-flora.jpg" width="760" height="703" alt="원색 두 가지로 찍은 꽃 사진 위에 픽셀과 필기체를 섞은 포스터들">
-    <div class="in"><h3>강한 두 가지 색과 무너진 픽셀</h3><p class="src">ELECTRIC FLORA, SKULL BERRY. <a href="https://www.behance.net/gallery/234080985/ELECTRIC-FLORA" target="_blank" rel="noopener">Behance에서 원본 보기</a></p></div>
-    <p class="cap">우리 것: 꽃 대신 원숭이를 넣은 단계 포스터</p><img loading="lazy" src="img/out-poster.jpg" width="760" height="1033" alt="파란 바탕에 주황색 원숭이가 있는 MONKEY 포스터">
-  </article>
-
-  <article class="win"><div class="bar">REF_2.PNG<span>옛날 컴퓨터</span></div>
-    <img loading="lazy" src="img/ref-desktop.jpg" width="760" height="478" alt="청록 바탕에 파일, 그림, 메모 창이 떠 있는 16색 컴퓨터 화면">
-    <div class="in"><h3>창과 메뉴바로 된 화면 틀</h3><p class="src">16색 픽셀 아트 이미지. 원작자를 찾지 못했어요.</p></div>
-    <p class="cap">우리 것: 연구소 컴퓨터의 메모장</p><img loading="lazy" src="img/out-window.jpg" width="760" height="838" alt="NOTES.TXT 창에 연구 주제와 방법이 적힌 화면">
-  </article>
-
-  <article class="win"><div class="bar">REF_3.JPG<span>참여 장치 아이디어</span></div>
-    <img loading="lazy" src="img/ref-device.jpg" width="760" height="923" alt="연구소 부팅 화면, 나의 진화 단계, 엉뚱한 시스템 팝업을 제안한 AI와의 대화">
-    <div class="in"><h3>방문자가 직접 참여하는 장치</h3><p class="src">AI와 나눈 대화에서 나온 아이디어 캡처</p></div>
-    <p class="cap">우리 것: 진화하면 뜨는 팝업과 승인 도장</p><img loading="lazy" src="img/out-popup.jpg" width="655" height="485" alt="LEVEL UP! 진화 성공. 생각하는 척을 시작했습니다."><img loading="lazy" style="border-top:2px solid var(--deep)" src="img/out-stamp.jpg" width="760" height="292" alt="작품 기록에 찍힌 빨간 APPROVED 도장">
-  </article>
-
-  <article class="win"><div class="bar">REF_4.JPG<span>첫 화면 구도</span></div>
-    <img loading="lazy" src="img/ref-rise.jpg" width="760" height="475" alt="큰 픽셀 글자 PIXEL RISE가 주황색 옛날 컴퓨터와 겹쳐 있는 웹사이트 첫 화면">
-    <div class="in"><h3>주인공과 겹치는 큰 픽셀 글자</h3><p class="src">Pixel Rise, Dribbble. 원작자 이름은 확인하지 못했어요.</p></div>
-    <p class="cap">우리 것: 컴퓨터 자리에 앉은 원숭이</p><img loading="lazy" src="img/out-hero.jpg" width="760" height="926" alt="큰 픽셀 글자 AICE CLUB 사이에 픽셀 원숭이가 겹쳐 있는 첫 화면">
-  </article>
-
-  <article class="win"><div class="bar">REF_5.JPG<span>메뉴 구성</span></div>
-    <img loading="lazy" src="img/ref-menu.jpg" width="760" height="557" alt="HOME, ABOUT, PROGRAM, ARCHIVE, MEMBERS, JOIN 메뉴와 역할을 정리한 표">
-    <div class="in"><h3>들어와서 지원하기까지의 순서</h3><p class="src">AI와 나눈 대화에서 나온 구성표 캡처</p></div>
-    <p class="cap">우리 것: MEMBERS만 뺀 메뉴바</p><img loading="lazy" src="img/out-menu.jpg" width="760" height="90" alt="ABOUT, PROGRAM, ARCHIVE, JOIN이 있는 메뉴바">
-  </article>
-
-  <div class="win"><div class="in"><h3>다섯 장을 묶은 규칙 하나</h3><p>진화는 해상도로 보여준다. 처음엔 픽셀이고, 아래로 내려갈수록 선명해져요. 지금 이 페이지의 하늘도 그래요.</p></div></div>
-
-  <div class="win"><div class="bar">FIRST_DRAFT.EXE<span>12월 22일 오전</span></div>
-    <div class="scratch" id="scratch"><img id="draft" src="img/draft.jpg" width="760" height="1393" alt="첫 초안의 첫 화면. AICE CLUB 글자와 픽셀 원숭이"><p class="hint" id="hint" hidden>옆으로 문질러 보세요</p></div>
-    <button class="btn gray" id="all" type="button" style="border-width:2px 0 0" hidden>한 번에 긁기</button>
-  </div>
-  <div class="win"><div class="in"><p>이게 첫 초안이에요. 이제 진화시킬 차례예요.</p></div></div>
+  <h2>준비물</h2>
+  <div class="win"><ul class="ba"><li><b>Claude</b>저는 컴퓨터 앱의 Code 탭을 썼어요.</li><li><b>마음에 드는 이미지 3~5장</b>없으면 STEP 1에서 같이 찾아요.</li><li><b>소개글 한 문단과 사진 한 장</b>누구를 위한 무슨 모임인지만 적으면 돼요.</li></ul></div>
+  <h3 class="lab">전체 순서</h3>
+  <nav class="win toc"><a href="#s1"><i>1</i>레퍼런스 5장 모으기<span>09:55</span></a><a href="#s2"><i>2</i>첫 프롬프트로 시안 받기<span>10:08</span></a><a href="#s3"><i>3</i>재미 한 가지 넣기<span>10:25</span></a><a href="#s4"><i>4</i>지원서 만들기<span>10:42</span></a><a href="#s5"><i>5</i>인터넷에 올리기<span>13:18</span></a><a href="#s6"><i>6</i>휴대폰으로 써 보고 고치기<span>17:12</span></a><a href="#s7"><i>7</i>우리 말투로 다듬기<span>20:20</span></a><a href="#s8"><i>8</i>같은 컨셉으로 포스터 만들기<span>23:14</span></a><a href="#s9"><i>9</i>간격 맞추고 휴대폰용으로<span>23일 15:05</span></a></nav>
+  <div class="win"><div class="in"><p>단계마다 <b>넣은 것 → 나온 것 → 따라 하기</b> 순서예요. 노란 칸의 프롬프트를 복사하고 <mark style="background:#fff3b0;font-weight:700">[대괄호]</mark>만 내 이야기로 바꾸세요.</p></div></div>
 </section>
 
-<section class="part" data-s="2">
-  <h2>2. 진화</h2>
-  <div class="win"><div class="in"><p>파란 말풍선은 AI에게 실제로 한 말이에요. 코드 대신 말로 고쳐 나갔어요.</p></div></div>
+<section class="part" data-s="1" id="s1"><p class="when">12월 22일 오전 9시 55분</p><br><h2><small>STEP 1</small>레퍼런스 5장 모으기</h2><div class="win"><div class="in"><p>만들기 전에 마음에 드는 이미지부터 모았어요. 3장은 디자인 사이트 등에서 찾은 그림, 2장은 AI와 아이디어를 나눈 대화 캡처예요.</p></div></div><p class="lab">모은 것</p><div class="win"><div class="bar">REF_1<span>색과 질감</span></div><img loading="lazy" src="img/ref-flora.jpg" width="760" height="703" alt="원색 꽃 포스터들"><div class="bar">REF_2<span>화면 틀</span></div><img loading="lazy" src="img/ref-desktop.jpg" width="760" height="478" alt="16색 옛날 컴퓨터 화면"><div class="bar">REF_3<span>참여 장치</span></div><img loading="lazy" src="img/ref-device.jpg" width="760" height="923" alt="부팅 화면, 진화 단계, 팝업을 제안한 대화"><div class="bar">REF_4<span>첫 화면 구도</span></div><img loading="lazy" src="img/ref-rise.jpg" width="760" height="475" alt="큰 픽셀 글자와 컴퓨터가 겹친 웹사이트"><div class="bar">REF_5<span>메뉴 순서</span></div><img loading="lazy" src="img/ref-menu.jpg" width="760" height="557" alt="메뉴와 역할을 정리한 표"></div><div class="win try"><div class="bar">복사해서 따라 하기</div><pre id="t1"><mark>[대학교 AI 동아리]</mark> 홈페이지를 만들려고 해.
+분위기는 <mark>[옛날 컴퓨터, 엉뚱한 연구소]</mark>야.
+방문자가 직접 참여하는 재미있는 장치 4개랑 메뉴 구성을 추천해 줘.
+참고할 이미지를 찾을 검색어도 알려 줘.</pre><div class="row"><button type="button" data-copy="t1">복사하기</button><label class="did"><input type="checkbox" data-step="1"><span>해봤어요</span></label></div><div class="tip"><b>한 장에 역할 하나</b>색, 틀, 구도처럼 서로 다른 걸 맡길 이미지를 고르면 섞기 쉬워요. Behance, Dribbble, Pinterest에서 찾아보세요.</div></div></section>
+<section class="part" data-s="1" id="s2"><p class="when">22일 오전 10시 8분 → 10시 17분</p><br><h2><small>STEP 2</small>첫 프롬프트로 시안 받기</h2><p class="lab">넣은 것</p><div class="win five" style="margin-bottom:12px"><img loading="lazy" src="img/ref-flora.jpg" width="760" height="703" alt=""><img loading="lazy" src="img/ref-desktop.jpg" width="760" height="478" alt=""><img loading="lazy" src="img/ref-device.jpg" width="760" height="923" alt=""><img loading="lazy" src="img/ref-rise.jpg" width="760" height="475" alt=""><img loading="lazy" src="img/ref-menu.jpg" width="760" height="557" alt=""></div><div class="said"><small>실제 프롬프트, 이미지 5장과 함께</small><p>이 컨셉을 통합해서 하나의 페이지로 만들려하는데 일단은 컨셉 정립이 목적이고 예시로 히어로 페이지랑 웹 전체 구성을 확인해 볼 수 있는 페이지가 필요해.
+이걸 결국 지금 만들고 있는 poster 아티팩트에 머지하려는 거고 그 관련 프로젝트 문맥을 읽어와줘.
+이 웹의 목적은 동아리 홍보 및 지원이야</p></div><div class="win"><div class="in"><p>이때 만들고 있던 포스터 페이지가 있어서 원숭이 사진과 소개글을 거기서 가져오게 했어요. 처음 만든다면 <b>사진과 소개글을 같이 붙여 주세요.</b></p></div></div><p class="lab">9분 뒤 나온 것</p><div class="win"><div class="bar">FIRST_DRAFT.EXE<span>스크래치</span></div><div class="scratch" id="scratch"><img id="draft" src="img/draft.jpg" width="760" height="1393" alt="첫 초안의 첫 화면. AICE CLUB 글자와 픽셀 원숭이"><p class="hint" id="hint" hidden>옆으로 문질러 보세요</p></div><button class="btn gray" id="all" type="button" style="border-width:2px 0 0" hidden>한 번에 긁기</button></div><p class="lab">무엇이 무엇이 됐나</p><div class="win"><div class="pair"><a href="img/ref-flora.jpg"><img loading="lazy" src="img/ref-flora.jpg" width="760" height="703" alt="꽃 포스터"></a><b aria-hidden="true">→</b><a href="img/out-poster.jpg" style="--y:60%"><img loading="lazy" src="img/out-poster.jpg" width="760" height="1033" alt="MONKEY 단계 포스터"></a></div><div class="map"><h3>꽃 포스터 → 단계 포스터</h3><p class="src">두 가지 원색, 무너진 픽셀, 필기체를 가져왔어요.<br>ELECTRIC FLORA, SKULL BERRY. <a href="https://www.behance.net/gallery/234080985/ELECTRIC-FLORA" target="_blank" rel="noopener">Behance 원본</a></p></div><div class="pair"><a href="img/ref-desktop.jpg"><img loading="lazy" src="img/ref-desktop.jpg" width="760" height="478" alt="16색 컴퓨터 화면"></a><b aria-hidden="true">→</b><a href="img/out-window.jpg" style="--y:0%"><img loading="lazy" src="img/out-window.jpg" width="760" height="838" alt="NOTES.TXT 창"></a></div><div class="map"><h3>옛날 컴퓨터 → 연구소 컴퓨터</h3><p class="src">창, 메뉴바, 작업표시줄을 가져왔어요.<br>원작자를 찾지 못했어요.</p></div><div class="pair"><a href="img/ref-device.jpg"><img loading="lazy" src="img/ref-device.jpg" width="760" height="923" alt="참여 장치 아이디어"></a><b aria-hidden="true">→</b><a href="img/out-popup.jpg" style="--x:4%;--y:50%"><img loading="lazy" src="img/out-popup.jpg" width="655" height="485" alt="LEVEL UP 팝업"></a></div><div class="map"><h3>아이디어 → 진화 팝업</h3><p class="src">"엉뚱한 시스템 팝업"을 원숭이가 진화할 때만 띄웠어요.<br>AI와 나눈 대화 캡처</p></div><div class="pair"><a href="img/ref-rise.jpg"><img loading="lazy" src="img/ref-rise.jpg" width="760" height="475" alt="PIXEL RISE 웹사이트"></a><b aria-hidden="true">→</b><a href="img/out-hero.jpg" style="--y:30%"><img loading="lazy" src="img/out-hero.jpg" width="760" height="926" alt="AICE CLUB 첫 화면"></a></div><div class="map"><h3>PIXEL RISE → AICE CLUB</h3><p class="src">큰 픽셀 글자가 주인공과 겹치는 구도를 가져왔어요.<br>Pixel Rise, Dribbble. 원작자 이름은 확인하지 못했어요.</p></div><img loading="lazy" src="img/out-menu.jpg" width="760" height="90" style="border-top:2px solid var(--deep)" alt="ABOUT, PROGRAM, ARCHIVE, JOIN 메뉴바"><div class="map"><h3>메뉴 구성표 → 메뉴바</h3><p class="src">아직 자료가 없는 MEMBERS만 뺐어요.</p></div></div><div class="win try"><div class="bar">복사해서 따라 하기</div><pre id="t2">첨부한 이미지 <mark>[5]</mark>장의 컨셉을 통합해서 웹페이지 하나로 만들어 줘.
+목적은 <mark>[동아리 홍보와 지원 받기]</mark>야.
+먼저 컨셉을 한 문장으로 정리하고, 이미지마다 무엇을 가져오고 무엇을 뺄지 알려 줘.
+그다음 첫 화면과 전체 구성을 볼 수 있는 시안을 만들어 줘.
+휴대폰으로 주로 볼 거야.
 
-  <blockquote><small>내가 한 말</small>메인화면에 원숭이를 전부 긁어내면 다른 무언가로 바뀌게 해줘봐 (재밌게)</blockquote>
-  <div class="win"><p class="cap">긁는 중</p><img loading="lazy" src="img/rub.jpg" width="760" height="536" alt="위쪽 절반만 사진으로 바뀐 픽셀 원숭이"><p class="cap">다 긁으면 다음 원숭이로 진화</p><img loading="lazy" src="img/evolved.jpg" width="760" height="955" alt="헤드폰을 낀 원숭이로 바뀌고 LEVEL UP! 팝업이 뜬 화면"></div>
-
-  <blockquote><small>내가 한 말</small>지원서 페이지도 만들어주세요</blockquote>
-  <div class="win"><img loading="lazy" src="img/form.jpg" width="760" height="770" alt="이름, 나이, 성별을 적는 지원서 화면"><p class="cap">칸을 채울수록 딸깍증 속 원숭이도 선명해져요</p><img loading="lazy" src="img/card.jpg" width="760" height="585" alt="진화율 75%인 AICE 딸깍증. 예시 이름은 탈원숭"></div>
-
-  <blockquote><small>내가 한 말</small>지원하고 나면 human detected로 바뀌는 이스터에그 넣어줘</blockquote>
-  <div class="win"><div class="term">SYSTEM BOOTING...<br>HUMAN NOT DETECTED.<b>HUMAN DETECTED.</b></div><div class="in"><p>지원서를 내면 접속 화면이 나를 사람으로 알아봐요.</p></div></div>
-
-  <blockquote><small>내가 한 말</small>모바일에서 긁으면 자꾸 화면이 좌우로 흔들려 해결해줘</blockquote>
-  <div class="win"><div class="in"><p>직접 휴대폰으로 써 보고 찾은 문제예요. 긁을 때도, 아래로 내릴 때도 흔들리지 않게 고쳤어요.</p></div></div>
-
-  <h3 style="display:inline-block;margin:56px 0 16px;padding:8px 14px;background:var(--deep);color:#fff">말투는 한 글자씩</h3>
-  <div class="win"><div class="in"><p>화면에 바로 댓글을 달아 고쳤어요. 이틀 동안 남은 작업 기록이 143개예요.</p></div>
-    <ul class="ba" style="border-top:2px solid var(--deep)">
-      <li><s>대학생은 AI로 어디까지 만들 수 있나</s><b>채팅창에 저메추만 치고 나가는 AI 우끼끼 학생을 어떻게 진화시킬 것인가</b></li>
-      <li><s>다음 연구원을 찾아요</s><b>다음 깐부 부원들을 찾아요</b></li>
-      <li><s>AICE 연구원증</s><b>AICE 딸깍증</b></li>
-      <li><s>계속 쓸 나만의 프로젝트</s><b>딸깍 인간생활 스타터팩</b></li>
-    </ul></div>
-
-  <blockquote><small>내가 한 말</small>이 사진이 동아리 포스터야. 컨셉에 맞게 뭘 좀 추가해줄래? 저 사진은 유지하되</blockquote>
-  <div class="win"><p class="cap">원래 포스터</p><img loading="lazy" src="img/photo.jpg" width="760" height="608" alt="정장을 입은 원숭이 둘이 엄지를 든 포스터. COMING SOON이라고 적혀 있다"><p class="cap">연구소 컴퓨터가 원숭이를 검사하는 중</p><img loading="lazy" src="img/p1.jpg" width="1000" height="800" alt="얼굴마다 원숭이 99.9%, 선글라스 낀 원숭이 99.8% 표시가 붙은 포스터"></div>
-
-  <blockquote><small>내가 한 말</small>오키 qr도 넣어줄래?</blockquote>
-  <div class="win"><img loading="lazy" src="img/p2.jpg" width="1000" height="800" alt="오른쪽에 사람 되러 가기 QR 창이 생긴 포스터"></div>
-
-  <blockquote><small>내가 한 말</small>지금은 너무 'AI 활용능력 동아리' 문구랑 딱 달라붙어서 숨막혀보여</blockquote>
-  <div class="win"><p class="cap">숨 막히던 때</p><img loading="lazy" src="img/q1.jpg" width="760" height="455" alt="질문 창이 제목 바로 밑에 붙어 있는 포스터"><p class="cap">숨 쉴 틈이 생긴 뒤</p><img loading="lazy" src="img/q2.jpg" width="760" height="455" alt="질문 창이 제목과 아래 막대 사이 가운데에 놓인 포스터"></div>
-</section>
+<mark>[여기에 소개글 붙여넣기]</mark></pre><div class="row"><button type="button" data-copy="t2">복사하기</button><label class="did"><input type="checkbox" data-step="2"><span>해봤어요</span></label></div><div class="tip"><b>목적을 꼭 적기</b>"홍보와 지원"이라고 적었더니 지원 버튼이 어디서든 보이게 나왔어요. 마지막 "휴대폰으로"는 저는 나중에야 말한 부분이라 미리 넣었어요.</div></div></section>
+<section class="part" data-s="2" id="s3"><p class="when">22일 오전 10시 25분 → 10시 27분</p><br><h2><small>STEP 3</small>재미 한 가지 넣기</h2><p class="lab">넣은 것</p><div class="said"><small>실제 프롬프트</small><p>메인화면에 원숭이를 전부 긁어내면 다른 무언가로 바뀌게 해줘봐 (재밌게)</p></div><p class="lab">2분 뒤 나온 것</p><div class="win"><p class="cap">긁는 중</p><img loading="lazy" src="img/rub.jpg" width="760" height="536" alt="위쪽 절반만 사진으로 바뀐 픽셀 원숭이"><p class="cap">다 긁으면 다음 원숭이로 진화</p><img loading="lazy" src="img/evolved.jpg" width="760" height="955" alt="헤드폰을 낀 원숭이와 LEVEL UP! 팝업"></div><div class="win try"><div class="bar">복사해서 따라 하기</div><pre id="t3">첫 화면의 <mark>[원숭이 사진]</mark>을 손가락으로 문지르면 <mark>[다음 모습]</mark>으로 바뀌게 해 줘. 재밌게.
+다 바뀌면 <mark>[축하 팝업]</mark>도 띄워 줘.</pre><div class="row"><button type="button" data-copy="t3">복사하기</button><label class="did"><input type="checkbox" data-step="3"><span>해봤어요</span></label></div><div class="tip"><b>방법 말고 장면을 말하기</b>"긁어내면 바뀐다"처럼 눈에 보이는 장면만 말하면 돼요. 어떻게 만들지는 AI가 정해요.</div></div></section>
+<section class="part" data-s="2" id="s4"><p class="when">22일 오전 10시 42분 → 10시 48분</p><br><h2><small>STEP 4</small>지원서 만들기</h2><p class="lab">넣은 것</p><div class="said"><small>실제 프롬프트</small><p>지원서 페이지도 만들어주세요</p><small>5분 뒤</small><p>지원하고 나면 human detected로 바뀌는 이스터에그 넣어줘</p></div><p class="lab">나온 것</p><div class="win"><img loading="lazy" src="img/form.jpg" width="760" height="770" alt="이름, 나이, 성별을 적는 지원서 화면"><p class="cap">칸을 채울수록 원숭이도 선명해져요</p><img loading="lazy" src="img/card.jpg" width="760" height="585" alt="진화율 75%인 AICE 딸깍증"><div class="term">HUMAN NOT DETECTED.<b>HUMAN DETECTED.</b></div><div class="in"><p>지원서를 내고 다시 접속하면 사람으로 알아봐요. 나이와 성별 칸은 밤에 댓글로 추가했어요.</p></div></div><div class="win try"><div class="bar">복사해서 따라 하기</div><pre id="t4">지원서 페이지도 만들어 줘.
+받을 내용은 <mark>[이름, 학과, 연락처, 만들고 싶은 것]</mark>이야.
+칸을 채울수록 <mark>[사진이 점점 선명해지게]</mark> 해 줘.
+잘못 적으면 어디를 고쳐야 하는지 알려 줘.</pre><div class="row"><button type="button" data-copy="t4">복사하기</button><label class="did"><input type="checkbox" data-step="4"><span>해봤어요</span></label></div><div class="tip"><b>여기는 조금 어려워요</b>화면은 금방 나오지만, 적은 내용을 실제로 받으려면 저장할 곳을 따로 연결해야 해요. 처음이라면 지원 버튼에 구글폼 링크를 거는 게 가장 쉬워요.</div></div></section>
+<section class="part" data-s="2" id="s5"><p class="when">22일 오후 1시 18분</p><br><h2><small>STEP 5</small>인터넷에 올리기</h2><p class="lab">넣은 것</p><div class="said"><small>실제 프롬프트</small><p>vercel로 배포해줄래?</p></div><p class="lab">나온 것</p><div class="win"><div class="in"><h3>누구나 들어올 수 있는 주소</h3><p><a href="https://aice-lab.vercel.app">aice-lab.vercel.app</a></p></div></div><div class="win try"><div class="bar">복사해서 따라 하기</div><pre id="t5">이 페이지를 Vercel로 배포해 줘.
+처음이니까 내가 직접 해야 하는 건 하나씩 순서대로 알려 줘.</pre><div class="row"><button type="button" data-copy="t5">복사하기</button><label class="did"><input type="checkbox" data-step="5"><span>해봤어요</span></label></div><div class="tip"><b>내가 할 일은 로그인</b>Vercel에 가입하고 연결을 허락하는 건 본인이 해야 해요. 올리기 전에 실명이나 전화번호가 화면에 없는지 꼭 보세요.</div></div></section>
+<section class="part" data-s="2" id="s6"><p class="when">22일 오후 5시 12분 → 5시 16분</p><br><h2><small>STEP 6</small>휴대폰으로 써 보고 고치기</h2><p class="lab">넣은 것</p><div class="said"><small>실제 프롬프트</small><p>모바일에서 긁으면 자꾸 화면이 좌우로 흔들려 해결해줘</p></div><p class="lab">나온 것</p><div class="win"><div class="in"><p>긁을 때도, 아래로 내릴 때도 화면이 흔들리지 않게 됐어요. 노트북에서는 몰랐던 문제예요.</p></div></div><div class="win try"><div class="bar">복사해서 따라 하기</div><pre id="t6">휴대폰에서 <mark>[원숭이를 문지르면]</mark> <mark>[화면이 좌우로 흔들려]</mark>.
+원인을 찾아서 고치고, 휴대폰 화면 크기에서 다시 확인해 줘.</pre><div class="row"><button type="button" data-copy="t6">복사하기</button><label class="did"><input type="checkbox" data-step="6"><span>해봤어요</span></label></div><div class="tip"><b>언제, 무엇이, 어떻게</b>"이상해" 대신 "휴대폰에서 / 긁으면 / 좌우로 흔들려"라고 말하면 한 번에 고쳐요. 화면 캡처를 붙이면 더 좋아요.</div></div></section>
+<section class="part" data-s="2" id="s7"><p class="when">22일 저녁 8시 20분 → 밤 9시 48분</p><br><h2><small>STEP 7</small>우리 말투로 다듬기</h2><div class="win"><div class="in"><p>시안의 문장은 멀쩡한데 재미가 없었어요. 화면의 글자를 골라 댓글을 달았고, 이날 단 댓글이 <b>128개</b>예요.</p></div></div><p class="lab">단 댓글과 바뀐 문장</p><div class="win"><ul class="ba"><li><p class="src">댓글: 깐부 부원들</p><s>다음 연구원을 찾아요</s><b>다음 깐부 부원들을 찾아요</b></li><li><p class="src">댓글: 어 딸깍증이야</p><s>AICE 연구원증</s><b>AICE 딸깍증</b></li><li><p class="src">댓글: A4 한장</p><s>요약 카드로 바꾸기</s><b>A4 한 장 요약하기</b></li><li><p class="src">댓글: 딸깍 인간생활 스타터팩</p><s>계속 쓸 나만의 프로젝트</s><b>딸깍 인간생활 스타터팩</b></li><li><p class="src">댓글: 탈원숭이 프로젝트</p><s>AICE</s><b>탈원숭이 프로젝트</b></li></ul></div><div class="win try"><div class="bar">복사해서 따라 하기</div><pre id="t7">&quot;<mark>[지금 문장]</mark>&quot;을 &quot;<mark>[바꿀 문장]</mark>&quot;으로 바꿔 줘.
+다른 곳은 그대로 둬.</pre><div class="row"><button type="button" data-copy="t7">복사하기</button><label class="did"><input type="checkbox" data-step="7"><span>해봤어요</span></label></div><div class="tip"><b>말투는 사람이 정하기</b>AI가 쓴 문장은 어디서 본 것 같아요. 친구들끼리 쓰는 말 하나만 넣어도 우리 페이지가 돼요.</div></div><p class="lab">이렇게 꼬인 적도 있어요</p><div class="said"><small>댓글</small><p>당신은 쓰다. 여기에. 이름.</p><small>AI가 이름을 직접 쓰는 칸을 만들자</small><p>오 아니야 그냥 저 말로 바꿔달라는 뜻이었어</p></div><div class="said"><small>지우기 전에 미리</small><p>혹시 모르니깐 복구시킬 노드는 만들어주세여</p><small>3분 뒤</small><p>오 다시 복구해주고, 1주차에서만 결과 과제 이걸 삭제해줘</p></div><div class="win"><div class="in"><p>잘못 알아들으면 다시 말하면 되고, 크게 지울 땐 <b>되돌릴 지점</b>을 먼저 만들어 달라고 하면 안심이에요.</p></div></div></section>
+<section class="part" data-s="3" id="s8"><p class="when">22일 밤 11시 14분 → 11시 17분</p><br><h2><small>STEP 8</small>같은 컨셉으로 포스터 만들기</h2><p class="lab">넣은 것</p><div class="win"><img loading="lazy" src="img/photo.jpg" width="760" height="608" alt="정장 입은 원숭이 둘이 엄지를 든 원래 포스터"></div><div class="said"><small>실제 프롬프트, 포스터 사진과 함께</small><p>이 사진이 동아리 포스터야. 컨셉에 맞게 뭘 좀 추가해줄래? 저 사진은 유지하되</p><small>이어서</small><p>한명은 99.8 프로로 해줘</p><small>이어서</small><p>오키 qr도 넣어줄래?</p></div><p class="lab">3분 뒤 나온 것</p><div class="win"><img loading="lazy" src="img/p2.jpg" width="1000" height="800" alt="얼굴 인식 표시와 QR 창이 생긴 포스터"></div><div class="win try"><div class="bar">복사해서 따라 하기</div><pre id="t8">첨부한 사진으로 포스터를 만들어 줘.
+사진은 그대로 유지하고, 우리 홈페이지 컨셉에 맞는 요소만 얹어 줘.
+<mark>[홈페이지 주소]</mark>로 가는 QR도 넣어 줘.</pre><div class="row"><button type="button" data-copy="t8">복사하기</button><label class="did"><input type="checkbox" data-step="8"><span>해봤어요</span></label></div><div class="tip"><b>건드리면 안 되는 것 먼저</b>"저 사진은 유지하되" 한마디 덕분에 원숭이 얼굴이 그대로 남았어요. QR은 휴대폰으로 꼭 찍어 보세요.</div></div></section>
+<section class="part" data-s="3" id="s9"><p class="when">12월 23일 오후 3시 5분 → 3시 40분</p><br><h2><small>STEP 9</small>간격 맞추고 휴대폰용으로</h2><p class="lab">넣은 것</p><div class="said"><small>실제 프롬프트</small><p>coming soon 자리에 계속 원숭이로 사시겠습니까? 를 넣어주면 좋을듯</p><small>이어서</small><p>지금은 너무 &#x27;AI 활용능력 동아리&#x27; 문구랑 딱 달라붙어서 숨막혀보여</p><small>이어서</small><p>엉 좌우 간격도 맞춰줘</p><small>마지막으로</small><p>모바일로 주로 볼거라서 그걸 고려해봐줘</p></div><p class="lab">나온 것</p><div class="win"><p class="cap">숨 막히던 때</p><img loading="lazy" src="img/q1.jpg" width="760" height="455" alt="질문 창이 제목 바로 밑에 붙은 포스터"><p class="cap">간격을 맞춘 뒤</p><img loading="lazy" src="img/q2.jpg" width="760" height="455" alt="질문 창이 가운데 놓인 포스터"><p class="cap">휴대폰용 완성본</p><img loading="lazy" src="img/final.jpg" width="1080" height="1350" alt="휴대폰용 세로 포스터. 계속 원숭이로 사시겠습니까?"></div><div class="win try"><div class="bar">복사해서 따라 하기</div><pre id="t9"><mark>[질문 창]</mark>이 <mark>[제목]</mark>에 딱 붙어서 답답해 보여.
+위아래와 좌우 간격을 자연스럽게 맞춰 줘.
+휴대폰으로 주로 볼 거니까 세로 4:5 버전도 만들어 줘.</pre><div class="row"><button type="button" data-copy="t9">복사하기</button><label class="did"><input type="checkbox" data-step="9"><span>해봤어요</span></label></div><div class="tip"><b>느낌을 그대로 말하기</b>"숨막혀 보여"면 충분해요. 디자인 용어를 몰라도 돼요.</div></div></section>
 
 <section class="part" data-s="3">
-  <h2>3. 완성</h2>
-  <blockquote style="margin-top:0"><small>내가 한 말</small>모바일로 주로 볼거라서 그걸 고려해봐줘</blockquote>
-  <div class="win"><img loading="lazy" src="img/final.jpg" width="1080" height="1350" alt="휴대폰용 세로 포스터. 계속 원숭이로 사시겠습니까? 예, 아니요"></div>
-  <div class="win"><ul class="ba"><li><b>사람이 한 일</b>레퍼런스 고르기, 말투와 농담, 무엇을 넣고 뺄지 결정</li><li><b>AI(Claude)가 한 일</b>시안과 코드 만들기, 포스터 편집, 화면 점검</li></ul></div>
-  <div class="win"><div class="bar">EVOLVE.EXE</div><div class="in"><h3 style="font-size:24px;margin-bottom:16px">계속 원숭이로 사시겠습니까?</h3><a class="btn" href="https://aice-lab.vercel.app">아니요, 진화하러 갈래요</a></div></div>
+  <h2>이제 당신 차례</h2>
+  <div class="win"><div class="in"><p>9단계 프롬프트를 메모장에 한꺼번에 담아 가세요. 똑같은 결과가 나오진 않아요. 넣는 이미지와 말투가 다르니까요. 그래서 내 것이 돼요.</p></div><button class="btn" id="copyall" type="button" style="border-width:2px 0 0;box-shadow:none">프롬프트 9개 모두 복사</button></div>
+  <div class="win"><div class="bar">EVOLVE.EXE</div><div class="in"><h3 style="font-size:24px;margin-bottom:16px">계속 원숭이로 사시겠습니까?</h3><a class="btn" href="https://aice-lab.vercel.app">아니요, 완성된 사이트 볼래요</a></div></div>
   <div class="win"><div class="in src"><p>레퍼런스 이미지의 권리는 각 원작자에게 있어요. 무엇을 참고했는지 보여주려고 일부만 작게 실었어요.</p></div></div>
 </section>
 </main>
+<div class="dock"><div><img id="me" src="img/m1.jpg" width="160" height="160" alt=""><div style="display:block;padding:0;margin:0"><p id="lv" role="status">진화 0/9 · 해본 단계를 체크해 보세요</p><progress id="pg" max="9" value="0" aria-label="따라 한 단계"></progress></div></div></div>
 
 <script>
 // 구간에 들어올 때마다 하늘을 한 단계 선명하게
@@ -208,5 +199,27 @@ img.decode().then(()=>{
   };
   cv.addEventListener('pointermove',rub);cv.addEventListener('pointerdown',rub);all.addEventListener('click',clear);
 }).catch(()=>{});   // 그림을 못 읽으면 덮개 없이 초안을 그대로 보여준다
+// 프롬프트 복사. 앱 안 브라우저에서 막히면 예전 방식으로 한 번 더 시도한다
+async function copy(text,btn){
+  const was=btn.textContent;let ok=true;
+  try{await navigator.clipboard.writeText(text)}catch{
+    const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();
+    ok=document.execCommand('copy');t.remove();
+  }
+  btn.textContent=ok?'복사했어요':'길게 눌러 복사해 주세요';setTimeout(()=>btn.textContent=was,1800);
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(document.getElementById(b.dataset.copy).textContent,b)));
+document.getElementById('copyall').addEventListener('click',e=>copy([...document.querySelectorAll('.try pre')].map((p,i)=>`STEP ${i+1}\n${p.textContent}`).join('\n\n'),e.currentTarget));
+
+// 해본 단계만큼 원숭이가 진화한다. 이 휴대폰에만 저장
+const boxes=[...document.querySelectorAll('[data-step]')],KEY='tal-steps';
+try{const on=JSON.parse(localStorage.getItem(KEY)||'[]');boxes.forEach(b=>b.checked=on.includes(b.dataset.step))}catch{}
+function level(){
+  const on=boxes.filter(b=>b.checked),n=on.length;
+  document.getElementById('pg').value=n;document.getElementById('me').src=`img/m${n>=9?3:n>=4?2:1}.jpg`;
+  document.getElementById('lv').textContent=n>=9?'HUMAN DETECTED. 진화 완료!':n?`진화 ${n}/9 · ${n>=4?'생각하는 중':'아직 원숭이'}`:'진화 0/9 · 해본 단계를 체크해 보세요';
+  try{localStorage.setItem(KEY,JSON.stringify(on.map(b=>b.dataset.step)))}catch{}
+}
+boxes.forEach(b=>b.addEventListener('change',level));level();
 </script>
 </body></html>
